@@ -1,0 +1,87 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Products</h1>
+        <button class="btn btn-primary" (click)="toggleForm()">
+            <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
+            {{ showForm ? 'Cancel' : 'Add Product' }}
+        </button>
+    </div>
+
+    <div class="form-card" *ngIf="showForm">
+        <h2>{{ isEditing ? 'Edit Product' : 'New Product' }}</h2>
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" formControlName="name" placeholder="Product Name">
+                </div>
+                <div class="form-group">
+                    <label for="sku">SKU</label>
+                    <input id="sku" type="text" formControlName="sku" placeholder="SKU-12345">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" formControlName="description" rows="3"
+                    placeholder="Product details..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input id="price" type="number" formControlName="price" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="stockQuantity">Initial Stock</label>
+                    <input id="stockQuantity" type="number" formControlName="stockQuantity" min="0">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn" (click)="toggleForm()">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    {{ isEditing ? 'Update' : 'Create' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>SKU</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of products">
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.sku }}</td>
+                    <td>{{ product.price | currency }}</td>
+                    <td>
+                        <span class="badge"
+                            [ngClass]="{'low-stock': product.stockQuantity < 10, 'in-stock': product.stockQuantity >= 10}">
+                            {{ product.stockQuantity }}
+                        </span>
+                    </td>
+                    <td class="actions-cell">
+                        <button class="icon-btn" (click)="editProduct(product)"><span
+                                class="material-icons">edit</span></button>
+                        <button class="icon-btn delete" (click)="deleteProduct(product.id)"><span
+                                class="material-icons">delete</span></button>
+                    </td>
+                </tr>
+                <tr *ngIf="products.length === 0">
+                    <td colspan="6" class="empty-cell">No products found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>AI Predictions</h1>
+        <button class="btn btn-primary" (click)="loadData()">
+            <span class="material-icons">refresh</span> Refresh Analysis
+        </button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Analyzing stock patterns...</p>
+    </div>
+
+    <div class="grid-container" *ngIf="!loading">
+        <div class="prediction-card" *ngFor="let pred of predictions">
+            <div class="card-header">
+                <h3>{{ pred.productName }}</h3>
+                <div class="confidence-badge" [ngClass]="{
+          'high': pred.confidenceScore >= 0.8,
+          'medium': pred.confidenceScore >= 0.5 && pred.confidenceScore < 0.8,
+          'low': pred.confidenceScore < 0.5
+        }">
+                    {{ pred.confidenceScore | percent }} Confidence
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="prediction-item">
+                    <label>Predicted Stock Out</label>
+                    <div class="value date">{{ pred.predictedStockOutDate | date:'mediumDate' }}</div>
+                </div>
+
+                <div class="prediction-item">
+                    <label>Recommended Reorder</label>
+                    <div class="value number">{{ pred.recommendedReorderQuantity }} units</div>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-primary btn-sm">Order Now</button>
+            </div>
+        </div>
+
+        <div class="empty-state" *ngIf="!loading && predictions.length === 0">
+            <div class="empty-icon"><span class="material-icons">psychology</span></div>
+            <p>No predictions available at this time. AI needs more sales data to make accurate predictions.</p>
+        </div>
+    </div>
+</div>

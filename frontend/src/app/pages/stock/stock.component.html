@@ -1,0 +1,43 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Stock Management</h1>
+        <button class="btn btn-primary" (click)="loadData()">
+            <span class="material-icons">refresh</span> Refresh
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product Name</th>
+                    <th>SKU</th>
+                    <th>Location</th>
+                    <th>Quantity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of stockItems">
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.productName }}</td>
+                    <td>{{ item.sku }}</td>
+                    <td>{{ item.location }}</td>
+                    <td>
+                        <span class="badge"
+                            [ngClass]="{'low-stock': item.quantity < 10, 'in-stock': item.quantity >= 10}">
+                            {{ item.quantity }}
+                        </span>
+                    </td>
+                    <td class="actions-cell">
+                        <button class="btn-sm" (click)="updateQuantity(item)">Update</button>
+                    </td>
+                </tr>
+                <tr *ngIf="stockItems.length === 0">
+                    <td colspan="6" class="empty-cell">No stock items found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

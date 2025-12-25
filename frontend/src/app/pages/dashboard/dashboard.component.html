@@ -1,0 +1,72 @@
+<div class="dashboard-container">
+    <h1>Dashboard</h1>
+    <p class="subtitle">System Overview</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="icon-wrapper primary"><span class="material-icons">inventory_2</span></div>
+            <div class="stat-info">
+                <h3>{{ stats.totalProducts }}</h3>
+                <p>Total Products</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon-wrapper warning"><span class="material-icons">warning</span></div>
+            <div class="stat-info">
+                <h3>{{ stats.lowStockItems }}</h3>
+                <p>Low Stock Items</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon-wrapper success"><span class="material-icons">attach_money</span></div>
+            <div class="stat-info">
+                <h3>{{ stats.totalSales | currency }}</h3>
+                <p>Total Sales</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon-wrapper danger"><span class="material-icons">notifications_active</span></div>
+            <div class="stat-info">
+                <h3>{{ stats.activeAlerts }}</h3>
+                <p>Active Alerts</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="sections-grid">
+        <div class="section-card">
+            <div class="section-header">
+                <h2>Recent Activity</h2>
+            </div>
+            <div class="activity-list">
+                <div class="activity-item" *ngFor="let item of recentActivity">
+                    <span class="material-icons"
+                        [ngClass]="{'alert-icon': item.type === 'alert', 'sale-icon': item.type === 'sale'}">
+                        {{ item.type === 'alert' ? 'warning' : 'shopping_bag' }}
+                    </span>
+                    <div class="activity-content">
+                        <p>{{ item.message }}</p>
+                        <small>{{ item.time | date:'short' }}</small>
+                    </div>
+                </div>
+                <p *ngIf="recentActivity.length === 0" class="empty-state">No recent activity.</p>
+            </div>
+        </div>
+
+        <div class="section-card ai-preview">
+            <div class="section-header">
+                <h2>AI Insights</h2>
+            </div>
+            <div class="ai-content">
+                <div class="ai-stat">
+                    <span class="big-number">{{ stats.aiPredictions }}</span>
+                    <p>Pending predictions</p>
+                </div>
+                <p class="ai-desc">Your AI assistant is analyzing stock trends.</p>
+            </div>
+        </div>
+    </div>
+</div>

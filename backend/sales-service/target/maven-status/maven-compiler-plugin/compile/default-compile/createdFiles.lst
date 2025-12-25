@@ -1,0 +1,9 @@
+com\ssm\sales\client\StockClient.class
+com\ssm\sales\repository\SalesRepository.class
+com\ssm\sales\controller\SalesController.class
+com\ssm\sales\dto\SalesEvent.class
+com\ssm\sales\client\ProductClient$ProductDto.class
+com\ssm\sales\client\ProductClient.class
+com\ssm\sales\entity\Sales.class
+com\ssm\sales\service\SalesService.class
+com\ssm\sales\SalesApplication.class

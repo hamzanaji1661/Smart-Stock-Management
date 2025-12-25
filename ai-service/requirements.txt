@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+pandas
+scikit-learn
+py_eureka_client

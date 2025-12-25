@@ -1,0 +1,35 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>System Alerts</h1>
+        <button class="btn btn-primary" (click)="loadAlerts()">
+            <span class="material-icons">refresh</span> Refresh
+        </button>
+    </div>
+
+    <div class="alerts-list">
+        <div class="alert-card" *ngFor="let alert of alerts" [ngClass]="{'read': alert.read, 'unread': !alert.read}">
+            <div class="alert-icon" [ngClass]="(alert.level || '').toLowerCase()">
+                <span class="material-icons">
+                    {{ alert.level === 'CRITICAL' ? 'error' : (alert.level === 'WARNING' ? 'warning' : 'info') }}
+                </span>
+            </div>
+            <div class="alert-content">
+                <div class="alert-header">
+                    <span class="alert-level" [ngClass]="(alert.level || '').toLowerCase()">{{ alert.level }}</span>
+                    <span class="alert-time">{{ alert.timestamp | date:'short' }}</span>
+                </div>
+                <p class="alert-message">{{ alert.message }}</p>
+            </div>
+            <div class="alert-actions" *ngIf="!alert.read">
+                <button class="btn-icon" (click)="markAsRead(alert.id)" title="Mark as Read">
+                    <span class="material-icons">check_circle</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="empty-state" *ngIf="alerts.length === 0">
+            <div class="empty-icon"><span class="material-icons">notifications_off</span></div>
+            <p>No alerts at this moment.</p>
+        </div>
+    </div>
+</div>

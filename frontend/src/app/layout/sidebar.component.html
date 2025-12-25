@@ -1,0 +1,23 @@
+<aside class="sidebar">
+  <div class="logo-container">
+    <h2>Smart Stock</h2>
+  </div>
+  
+  <nav class="nav-menu">
+    <ul>
+      <li *ngFor="let item of menuItems">
+        <a [routerLink]="item.route" routerLinkActive="active">
+          <span class="material-icons">{{ item.icon }}</span>
+          <span class="label">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  
+  <div class="user-actions">
+    <button (click)="logout()" class="logout-btn">
+      <span class="material-icons">logout</span>
+      Logout
+    </button>
+  </div>
+</aside>

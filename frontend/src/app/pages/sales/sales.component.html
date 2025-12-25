@@ -1,0 +1,72 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Sales History</h1>
+        <div class="actions">
+            <button class="btn btn-primary" (click)="toggleForm()">
+                <span class="material-icons">add</span> New Sale
+            </button>
+            <button class="btn btn-secondary" (click)="loadData()">
+                <span class="material-icons">refresh</span> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Sale Form -->
+    <div class="form-container" *ngIf="showForm">
+        <div class="card">
+            <div class="card-header">
+                <h2>Record New Sale</h2>
+                <button class="btn-icon" (click)="toggleForm()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <form [formGroup]="saleForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label for="product">Product</label>
+                    <select id="product" formControlName="productId" class="form-control">
+                        <option value="">Select a Product</option>
+                        <option *ngFor="let product of products" [value]="product.id">
+                            {{ product.name }} (Stock: {{ product.stockQuantity }})
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" formControlName="quantity" class="form-control" min="1">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" (click)="toggleForm()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="!saleForm.valid">Record Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let sale of sales">
+                    <td>{{ sale.id }}</td>
+                    <td>{{ sale.date | date:'medium' }}</td>
+                    <td>{{ sale.productName }}</td>
+                    <td>{{ sale.quantity }}</td>
+                    <td>{{ sale.totalPrice | currency }}</td>
+                </tr>
+                <tr *ngIf="sales.length === 0">
+                    <td colspan="5" class="empty-cell">No sales records found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
